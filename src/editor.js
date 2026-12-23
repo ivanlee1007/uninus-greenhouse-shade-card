@@ -3,7 +3,7 @@ import { DEVICE_TYPES, THEME_OPTIONS, applyEditorChange, configForSave, normaliz
 const escapeHtml = (value) => String(value ?? '').replace(/[&<>"']/g, (char) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[char]));
 const DEVICE_LABELS = { shade: '遮蔭（shade）' };
 
-export class UninusGreenhouseCausalCardEditor extends HTMLElement {
+export class UninusGreenhouseShadeCardEditor extends HTMLElement {
 
   static styles = `
     :host{display:block;color:var(--primary-text-color,#15262e);font-family:var(--paper-font-body1_-_font-family,system-ui,sans-serif)}

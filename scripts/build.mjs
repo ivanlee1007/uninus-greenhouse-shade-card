@@ -14,7 +14,7 @@ await build({
   target: ['es2022'],
   define: { __CARD_VERSION__: JSON.stringify(pkg.version) },
   outfile,
-  banner: { js: `/* UNiNUS Greenhouse Causal Card v${pkg.version} | MIT */` },
+  banner: { js: `/* UNiNUS Greenhouse Shade Card v${pkg.version} | MIT */` },
   legalComments: 'none',
 });
 

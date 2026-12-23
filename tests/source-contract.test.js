@@ -50,9 +50,9 @@ test('editor exposes domain-filtered entity pickers and config-changed', async (
 test('index registers card, editor and visual picker metadata', async () => {
   const text = await source('src/index.js');
   assert.match(text, /customElements\.define/);
-  assert.match(text, /uninus-greenhouse-causal-card-editor/);
+  assert.match(text, /uninus-greenhouse-shade-card-editor/);
   assert.match(text, /window\.customCards/);
-  assert.match(text, /UNiNUS Greenhouse Causal Card/);
+  assert.match(text, /UNiNUS Greenhouse Shade Card/);
   assert.match(text, /preview:\s*true/);
 });
 
@@ -149,4 +149,10 @@ test('editable rules support lightweight states() template substitution (方案 
   assert.match(model, /export function renderRulesTemplate/);
   assert.match(model, /formatStateValue/);
   assert.match(card, /renderRulesTemplate/);
+});
+
+test('index keeps the pre-rename causal-card tag as a registered alias', async () => {
+  const text = await source('src/index.js');
+  assert.match(text, /LEGACY_CARD_TAG='uninus-greenhouse-causal-card'/);
+  assert.match(text, /customElements\.define\(LEGACY_CARD_TAG/);
 });

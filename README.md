@@ -1,8 +1,16 @@
-# UNiNUS Greenhouse Causal Card
+# UNiNUS Greenhouse Shade Card
 
-![UNiNUS Greenhouse Causal Card](assets/preview.png)
+![UNiNUS Greenhouse Shade Card](assets/preview.png)
 
 一張 Home Assistant Lovelace 自訂卡片，讓你**一眼看懂溫室設施設備的因果**——誰、在什麼時候、為什麼把設備（v1：遮陰）操作成現在這個狀態。它與 `uninus-greenhouse-rollup`（整合）和 `uninus-greenhouse-rollup-card`（操作卡）互補：rollup-card 回答「它在哪＋怎麼操作」，這張卡回答「為什麼」。
+
+## 更名說明
+
+本專案原名 `uninus-greenhouse-causal-card`，自 2026-12-24 起更名為 `uninus-greenhouse-shade-card`，產品名稱為 **UNiNUS Greenhouse Shade Card**。功能、設定與程式碼完全相同，僅名稱變更。
+
+- **舊 YAML 設定仍可用**：舊卡片標籤 `custom:uninus-greenhouse-causal-card` 保留為相容別名，既有儀表板不需修改；新設定一律使用 `custom:uninus-greenhouse-shade-card`。
+- **HACS 已安裝者請更新**：以新網址重新加入自訂存放庫，並確認卡片資源指向 `uninus-greenhouse-shade-card.js`；舊的 `/hacsfiles/uninus-greenhouse-causal-card/…` 路徑會隨倉庫改名而失效。
+- **歷史紀錄保留**：既有 release、tag 與 commit 歷史不變，舊版資源仍可下載。
 
 ## 功能（v1：遮陰 Shade）
 
@@ -18,8 +26,8 @@
 
 ## 安裝（HACS）
 
-1. HACS → Dashboards → Custom repositories，新增 `https://github.com/ivanlee1007/uninus-greenhouse-causal-card`（type：**Dashboard**）。
-2. 安裝「UNiNUS Greenhouse Causal Card」。
+1. HACS → Dashboards → Custom repositories，新增 `https://github.com/ivanlee1007/uninus-greenhouse-shade-card`（type：**Dashboard**）。
+2. 安裝「UNiNUS Greenhouse Shade Card」。
 3. 卡片資源會自動加入（`render_readme`）。
 
 ## 設定
@@ -27,7 +35,7 @@
 使用視覺編輯器（entity picker 依 domain 過濾——不需手打 entity id），或 YAML：
 
 ```yaml
-type: custom:uninus-greenhouse-causal-card
+type: custom:uninus-greenhouse-shade-card
 title: 外遮蔭
 device_type: shade
 cover: cover.wai_zhe_yin
@@ -42,7 +50,7 @@ unit: lx
 多個 cover 共用同一組光照 sensor／門檻／自動化時——用 `covers`（清單）代替 `cover`：
 
 ```yaml
-type: custom:uninus-greenhouse-causal-card
+type: custom:uninus-greenhouse-shade-card
 title: 外遮蔭
 device_type: shade
 covers:
@@ -58,7 +66,7 @@ threshold_close: input_number.outer_shade_close_th
 各組要獨立的光源／門檻／自動化時——用 `groups`：全域欄位成為默認值、各組空白欄位繼承它，並可逐組覆寫。
 
 ```yaml
-type: custom:uninus-greenhouse-causal-card
+type: custom:uninus-greenhouse-shade-card
 title: 外遮蔭
 device_type: shade
 # 全域默認（各組空白欄位繼承）
@@ -108,7 +116,7 @@ groups:
 
 ```bash
 npm install
-npm run build   # esbuild -> uninus-greenhouse-causal-card.js
+npm run build   # esbuild -> uninus-greenhouse-shade-card.js
 npm test        # node --test（單元＋契約測試）
 ```
 

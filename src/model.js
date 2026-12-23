@@ -1,4 +1,4 @@
-// UNiNUS Greenhouse Causal Card — model / pure logic.
+// UNiNUS Greenhouse Shade Card — model / pure logic.
 //
 // Extensibility: the card is device-type agnostic. Each `device_type` maps to a
 // resolver that turns (hass.states, config) into a common view model. v1 ships
@@ -15,7 +15,7 @@ export const THEME_OPTIONS = Object.freeze([
 const THEME_VALUES = new Set(THEME_OPTIONS.map((option) => option.value));
 
 export const DEFAULT_CONFIG = Object.freeze({
-  type: 'custom:uninus-greenhouse-causal-card',
+  type: 'custom:uninus-greenhouse-shade-card',
   title: '',
   theme: 'auto',
   device_type: 'shade',

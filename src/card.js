@@ -19,7 +19,7 @@ const STATUS_TEXT = { green: '支持開啟', amber: '維持（遲滯）', red: '
 
 const SUN_SVG = '<svg class="la-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 3v2M12 19v2M3 12h2M19 12h2M5.6 5.6l1.4 1.4M17 17l1.4 1.4M18.4 5.6L17 7M7 17l-1.4 1.4"/></svg>';
 
-export class UninusGreenhouseCausalCard extends HTMLElement {
+export class UninusGreenhouseShadeCard extends HTMLElement {
 
   static styles = `
     :host{display:block;min-width:0;container-type:inline-size}
@@ -179,10 +179,10 @@ export class UninusGreenhouseCausalCard extends HTMLElement {
     for (const timer of Object.values(this._flashTimers)) clearTimeout(timer);
   }
 
-  static getConfigElement() { return document.createElement('uninus-greenhouse-causal-card-editor'); }
+  static getConfigElement() { return document.createElement('uninus-greenhouse-shade-card-editor'); }
   static getStubConfig() {
     return {
-      type: 'custom:uninus-greenhouse-causal-card',
+      type: 'custom:uninus-greenhouse-shade-card',
       title: '外遮蔭',
       device_type: 'shade',
       cover: 'cover.wai_zhe_yin',

@@ -31,7 +31,7 @@ test('normalizeConfig fills defaults and coerces types', () => {
   assert.equal(c.scale_max, 18000);
   assert.equal(c.show_gauge, false);
   assert.equal(c.device_type, 'shade');
-  assert.equal(c.type, 'custom:uninus-greenhouse-causal-card');
+  assert.equal(c.type, 'custom:uninus-greenhouse-shade-card');
 });
 
 test('normalizeConfig handles garbage input', () => {
@@ -111,7 +111,7 @@ test('configForSave round-trips through normalizeConfig', () => {
   const saved = configForSave({ cover: 'cover.x', title: 'T' });
   assert.equal(saved.cover, 'cover.x');
   assert.equal(saved.title, 'T');
-  assert.equal(saved.type, 'custom:uninus-greenhouse-causal-card');
+  assert.equal(saved.type, 'custom:uninus-greenhouse-shade-card');
 });
 
 test('applyEditorChange only touches known keys', () => {

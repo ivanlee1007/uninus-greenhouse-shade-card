@@ -1,13 +1,13 @@
 {
-  "name": "uninus-greenhouse-causal-card",
+  "name": "uninus-greenhouse-shade-card",
   "version": "0.9.3",
-  "description": "Home Assistant greenhouse causal card — shows why a facility device is in its current state (environment-driven decisions). v1: shades with draggable light thresholds.",
+  "description": "Home Assistant greenhouse shade card — shows why a facility device is in its current state (environment-driven decisions). v1: shades with draggable light thresholds.",
   "type": "module",
-  "main": "uninus-greenhouse-causal-card.js",
+  "main": "uninus-greenhouse-shade-card.js",
   "scripts": {
     "test": "node --test",
     "build": "node scripts/build.mjs",
-    "check": "npm test && npm run build && node --check uninus-greenhouse-causal-card.js",
+    "check": "npm test && npm run build && node --check uninus-greenhouse-shade-card.js",
     "ci": "npm run check && git diff --check"
   },
   "keywords": [
@@ -16,7 +16,6 @@
     "hacs",
     "greenhouse",
     "shade",
-    "causal",
     "cover",
     "custom-card"
   ],
