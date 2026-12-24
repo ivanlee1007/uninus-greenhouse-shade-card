@@ -18,6 +18,7 @@ import {
   isValidEntity,
   renderRulesTemplate,
   effectiveGroups,
+  entityDomain,
 } from '../src/model.js';
 
 test('DEVICE_TYPES ships shade in v1', () => {
@@ -175,6 +176,31 @@ test('resolveShadeState: automation off and missing', () => {
   const none = resolveShadeState({}, normalizeConfig({ automation: 'automation.x' }));
   assert.equal(none.hasAutomation, false);
   assert.equal(none.automationOn, false);
+});
+
+test('resolveShadeState: switch entity works as the automation source (on/off, no last_triggered)', () => {
+  const on = resolveShadeState(
+    { 'switch.shade_auto': { state: 'on', attributes: {} } },
+    normalizeConfig({ automation: 'switch.shade_auto' }),
+  );
+  assert.equal(on.hasAutomation, true);
+  assert.equal(on.automationState, 'on');
+  assert.equal(on.automationOn, true);
+  assert.equal(on.lastTriggered, null);   // a switch has no last_triggered attribute
+  const off = resolveShadeState(
+    { 'switch.shade_auto': { state: 'off' } },
+    normalizeConfig({ automation: 'switch.shade_auto' }),
+  );
+  assert.equal(off.automationState, 'off');
+  assert.equal(off.automationOn, false);
+});
+
+test('entityDomain extracts the domain prefix for service dispatch', () => {
+  assert.equal(entityDomain('automation.outer_shade'), 'automation');
+  assert.equal(entityDomain('switch.shade_auto'), 'switch');
+  assert.equal(entityDomain('no-dot'), '');
+  assert.equal(entityDomain(''), '');
+  assert.equal(entityDomain(null), '');
 });
 
 test('resolveShadeState: coverage falls back to 100 - current_position', () => {

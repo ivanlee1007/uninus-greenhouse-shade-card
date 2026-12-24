@@ -47,6 +47,8 @@ scale_max: 24000
 unit: lx
 ```
 
+`automation` 欄位也接受 `switch.*`（例如用一個開關作為自動控制總開關）：卡片以該 entity 的 on／off 狀態顯示「自動／自動停止」，點擊 pill 即呼叫它自己 domain 的 `turn_on`／`turn_off`；`automation.*` 會額外讀取 `last_triggered` 顯示最後觸發時間。
+
 多個 cover 共用同一組光照 sensor／門檻／自動化時——用 `covers`（清單）代替 `cover`：
 
 ```yaml
@@ -95,7 +97,7 @@ groups:
 | `covers` | list\<entity\> | | 多個遮蔭 Cover，共用下方的 `light_sensor`／門檻／`automation`。優先於 `cover`；會列出各 cover 自己的位置＋可信度，並彙總因果結果。 |
 | `groups` | list\<object\> | | 控制群組（進階）：每組 `{ name, light_label?, covers, light_sensor?, threshold_open?, threshold_close?, automation? }` 為獨立控制迴路；空白欄位繼承全域默認（`light_label` 空白＝用 sensor 名稱）。有 `groups` 時優先於 `covers`／`cover`，每組渲染為獨立區塊（各組有儀表／自動化開關／因果鏈）。 |
 | `light_sensor` | entity | | 決策光照 sensor |
-| `automation` | entity | | 自動化——讀取 `last_triggered` |
+| `automation` | entity | | 自動化／開關——接受 `automation.*` 或 `switch.*`；以 entity 的 on／off 狀態驅動「自動／自動停止」pill，點擊時呼叫該 entity 自己 domain 的 `turn_on`／`turn_off`。`automation.*` 會額外讀取 `last_triggered` 顯示最後觸發時間。 |
 | `threshold_open`／`threshold_close` | entity | | `input_number.*` 門檻（可在儀表上拖曳） |
 | `scale_max` | number | `24000` | 光照儀表刻度最大值 |
 | `unit` | string | `lx` | 光照單位 |

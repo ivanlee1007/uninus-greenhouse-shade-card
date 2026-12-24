@@ -63,11 +63,20 @@ test('model keeps the device-resolver architecture for future device types', asy
   }
 });
 
-test('header 自動 pill toggles the automation entity, with confirmation before turning off', async () => {
+test('header 自動 pill toggles the automation/switch entity through its own domain service, with confirmation before turning off', async () => {
   const text = await source('src/card.js');
-  for (const marker of ['toggle-automation', "callService('automation'", 'turn_on', 'turn_off', 'confirm-auto-off', 'cancel-auto-off', '_renderAutoOffConfirm', 'aria-pressed']) {
+  for (const marker of ['toggle-automation', 'entityDomain(entityId)', 'turn_on', 'turn_off', 'confirm-auto-off', 'cancel-auto-off', '_renderAutoOffConfirm', 'aria-pressed']) {
     assert.match(text, new RegExp(escapeRe(marker)));
   }
+  // the service domain is derived from the entity id, so automation.* and switch.* both dispatch correctly
+  assert.match(text, /callService\(domain, turnOn \? 'turn_on' : 'turn_off'/);
+});
+
+test('automation field accepts automation.* and switch.* in both the global and per-group pickers', async () => {
+  const editor = await source('src/editor.js');
+  const hits = editor.match(/\['automation', 'switch'\]/g) || [];
+  assert.ok(hits.length >= 2, `expected global + group automation pickers to allow switch, found ${hits.length}`);
+  assert.match(editor, /自動化 · automation\.\*／switch\.\*/);
 });
 
 test('card and editor support the light/dark/auto background theme option', async () => {

@@ -3,6 +3,7 @@ import {
   normalizeConfig,
   resolveDeviceState,
   effectiveGroups,
+  entityDomain,
   zoneFor,
   positionLabel,
   confidenceLabel,
@@ -784,7 +785,8 @@ export class UninusGreenhouseShadeCard extends HTMLElement {
     this._autoPending = true;
     this._render();
     try {
-      await this._hass.callService('automation', turnOn ? 'turn_on' : 'turn_off', { entity_id: entityId });
+      const domain = entityDomain(entityId) || 'automation';
+      await this._hass.callService(domain, turnOn ? 'turn_on' : 'turn_off', { entity_id: entityId });
     } catch (error) {
       this.dispatchEvent(new CustomEvent('hass-notification', {
         detail: { message: `自動化${turnOn ? '啟用' : '停用'}失敗：${error && error.message ? error.message : error}` },

@@ -48,6 +48,16 @@ export function isValidEntity(value) {
   return typeof value === 'string' && ENTITY_PATTERN.test(value.trim());
 }
 
+// Domain prefix of an entity id (e.g. 'automation.outer_shade' -> 'automation').
+// The 自動化 field accepts automation.* or switch.*; the card toggles it through
+// the entity's OWN domain service (automation.turn_on/off, switch.turn_on/off),
+// so the dispatch domain is read from the id instead of being hardcoded.
+export function entityDomain(entityId) {
+  const s = typeof entityId === 'string' ? entityId.trim() : '';
+  const dot = s.indexOf('.');
+  return dot > 0 ? s.slice(0, dot) : '';
+}
+
 function str(value, fallback = '') {
   return typeof value === 'string' ? value.trim() : fallback;
 }

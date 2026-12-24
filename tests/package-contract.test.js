@@ -23,6 +23,7 @@ test('README documents HACS Dashboard install, draggable thresholds and config',
   assert.match(readme, /Dashboard/);
   assert.match(readme, /拖曳|drag/i);
   assert.match(readme, /input_number/);
+  assert.match(readme, /switch/);
   assert.match(readme, /device_type/);
   assert.match(readme, /custom:uninus-greenhouse-shade-card/);
 });

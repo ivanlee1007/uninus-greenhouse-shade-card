@@ -239,7 +239,7 @@ export class UninusGreenhouseShadeCardEditor extends HTMLElement {
         ${this._groupEntity(gi, 'light_sensor', '決策光照 · 空白＝繼承全域', g.light_sensor, ['sensor'])}
         ${this._groupEntity(gi, 'threshold_open', '開啟門檻 · 空白＝繼承全域', g.threshold_open, ['input_number'])}
         ${this._groupEntity(gi, 'threshold_close', '關閉門檻 · 空白＝繼承全域', g.threshold_close, ['input_number'])}
-        ${this._groupEntity(gi, 'automation', '自動化 · 空白＝繼承全域', g.automation, ['automation'])}
+        ${this._groupEntity(gi, 'automation', '自動化 · 空白＝繼承全域', g.automation, ['automation', 'switch'])}
       </div>
     </div>`;
   }
@@ -271,7 +271,7 @@ export class UninusGreenhouseShadeCardEditor extends HTMLElement {
         <div class="grid">
           ${c.groups.length === 0 ? this._coverField(c.covers) : ''}
           ${this._entity('light_sensor', '決策光照 · sensor.*', c.light_sensor, ['sensor'])}
-          ${this._entity('automation', '自動化 · automation.*', c.automation, ['automation'])}
+          ${this._entity('automation', '自動化 · automation.*／switch.*', c.automation, ['automation', 'switch'])}
           ${this._entity('threshold_open', '開啟門檻 · input_number.*', c.threshold_open, ['input_number'])}
           ${this._entity('threshold_close', '關閉門檻 · input_number.*', c.threshold_close, ['input_number'])}
         </div>
