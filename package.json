@@ -1,6 +1,6 @@
 {
   "name": "uninus-greenhouse-shade-card",
-  "version": "0.9.3",
+  "version": "0.10.0",
   "description": "Home Assistant greenhouse shade card — shows why a facility device is in its current state (environment-driven decisions). v1: shades with draggable light thresholds.",
   "type": "module",
   "main": "uninus-greenhouse-shade-card.js",
