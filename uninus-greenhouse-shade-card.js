@@ -83,7 +83,7 @@ var j=Object.freeze(["shade"]),q=Object.freeze([{value:"auto",label:"\u81EA\u52D
     .gchip.flash{color:#fff}
     .gchip.o.flash{background:var(--causal-green);border-color:var(--causal-green)}
     .gchip.c.flash{background:var(--causal-red);border-color:var(--causal-red)}
-    .gchip.live{transform:translateX(-50%) scale(1.22);font-weight:800}
+    .gchip.live{transform:translateX(-50%) scale(1.22);font-weight:800;z-index:5}
     .gchip.o.live{box-shadow:0 3px 12px color-mix(in srgb,var(--causal-green) 45%,transparent)}
     .gchip.c.live{box-shadow:0 3px 12px color-mix(in srgb,var(--causal-red) 45%,transparent)}
     .grip{position:absolute;top:12px;width:28px;height:44px;margin-left:-14px;z-index:3;touch-action:none;background:transparent;border:0;box-shadow:none}

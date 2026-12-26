@@ -165,3 +165,15 @@ test('index keeps the pre-rename causal-card tag as a registered alias', async (
   assert.match(text, /LEGACY_CARD_TAG='uninus-greenhouse-causal-card'/);
   assert.match(text, /customElements\.define\(LEGACY_CARD_TAG/);
 });
+
+test('dragged threshold capsule stacks above the resting capsule (close values stay readable)', async () => {
+  const text = await source('src/card.js');
+  // The two gauge capsules share z-index:4 at rest, so DOM order (green open chip
+  // before red close chip) decides painting. While a grip is dragged its capsule
+  // gets .live and must paint above the other capsule, never below it.
+  assert.match(text, /\.gchip\{[^}]*z-index:4/);
+  assert.match(text, /\.gchip\.live\{[^}]*z-index:5/);
+  // .live is applied on pointerdown and removed on pointerup/cancel for the dragged chip only
+  assert.match(text, /classList\.add\('live'\)/);
+  assert.match(text, /classList\.remove\('live'\)/);
+});
